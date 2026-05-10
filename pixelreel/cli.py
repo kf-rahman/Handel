@@ -57,9 +57,14 @@ def export(
         paths = export_png_sequence(scene, out_dir=out, scale=scale)
         click.echo(f"Wrote {len(paths)} frames to {Path(paths[0]).parent}")
 
+    elif fmt == "mp4":
+        from pixelreel.export.mp4 import export_mp4
+        dest = export_mp4(scene, out_path=out, scale=scale, crf=crf, fps=fps)
+        click.echo(f"Wrote {dest}")
+
     else:
         click.echo(
-            f"Format '{fmt}' is not yet implemented (coming in Session 2).",
+            f"Format '{fmt}' is not yet implemented (coming in a later session).",
             err=True,
         )
         sys.exit(1)
