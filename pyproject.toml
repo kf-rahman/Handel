@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pixelreel"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pillow",
+    "flask",
+    "simple-websocket",
+    "watchdog",
+    "ffmpeg-python",
+    "click",
+]
+
+[project.scripts]
+pixelreel = "pixelreel.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pixelreel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
