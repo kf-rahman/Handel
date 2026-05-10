@@ -9,7 +9,10 @@ from .actions.fade import FadeIn, FadeOut
 from .actions.anim import PlayAnim, SetAnim
 from .primitives.text import PixelText
 from .primitives.sprite import Sprite
+from .primitives.arrow import Arrow, DashedArrow
+from .primitives.diagram import Box, Connector, FlowDiagram
 from .characters.base import Character
+from .actions.effects import Pulse, Shake, Flash
 
 __all__ = [
     "Scene",
@@ -34,4 +37,12 @@ __all__ = [
     "PixelText",
     "Sprite",
     "Character",
+    "Arrow",
+    "DashedArrow",
+    "Box",
+    "Connector",
+    "FlowDiagram",
+    "Pulse",
+    "Shake",
+    "Flash",
 ]

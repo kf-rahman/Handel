@@ -62,11 +62,18 @@ def export(
         dest = export_mp4(scene, out_path=out, scale=scale, crf=crf, fps=fps)
         click.echo(f"Wrote {dest}")
 
+    elif fmt == "gif":
+        from pixelreel.export.gif import export_gif
+        dest = export_gif(scene, out_path=out, scale=scale, fps=fps)
+        click.echo(f"Wrote {dest}")
+
+    elif fmt == "prores":
+        from pixelreel.export.prores import export_prores
+        dest = export_prores(scene, out_path=out, scale=scale, fps=fps)
+        click.echo(f"Wrote {dest}")
+
     else:
-        click.echo(
-            f"Format '{fmt}' is not yet implemented (coming in a later session).",
-            err=True,
-        )
+        click.echo(f"Format '{fmt}' is not yet implemented.", err=True)
         sys.exit(1)
 
 
