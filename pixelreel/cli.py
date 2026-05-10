@@ -70,6 +70,24 @@ def export(
         sys.exit(1)
 
 
+@cli.command()
+@click.argument("scene_file")
+@click.option("--port", default=5173, show_default=True, help="Port to listen on.")
+@click.option("--scale", default=4, show_default=True, help="Pixel upscale factor.")
+@click.option("--no-browser", is_flag=True, help="Do not open the browser automatically.")
+def preview(scene_file: str, port: int, scale: int, no_browser: bool) -> None:
+    """Start the live preview server for SCENE_FILE."""
+    import webbrowser
+    from pixelreel.server.app import app, init_server
+
+    init_server(scene_file, scale=scale)
+    url = f"http://localhost:{port}"
+    click.echo(f"Preview → {url}  (Ctrl+C to quit)")
+    if not no_browser:
+        webbrowser.open(url)
+    app.run(host="0.0.0.0", port=port, threaded=True, use_reloader=False)
+
+
 @cli.command("list")
 @click.argument("scenes_dir", default="scenes")
 def list_scenes(scenes_dir: str) -> None:

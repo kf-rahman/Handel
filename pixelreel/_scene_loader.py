@@ -7,6 +7,36 @@ from pathlib import Path
 from .scene import Scene
 
 
+def load_scene_with_deps(
+    scene_file: str,
+    project_root: Path | None = None,
+) -> tuple[Scene, set[Path]]:
+    """Load *scene_file* and return ``(scene, local_dep_paths)``.
+
+    *local_dep_paths* is the set of .py files under *project_root* that were
+    newly imported during the load — used by the hot-reload watcher.
+    """
+    if project_root is None:
+        project_root = Path.cwd()
+
+    before = set(sys.modules.keys())
+    scene = load_scene(scene_file)
+    after = set(sys.modules.keys())
+
+    deps: set[Path] = {Path(scene_file).resolve()}
+    for name in after - before:
+        mod = sys.modules.get(name)
+        if mod and hasattr(mod, "__file__") and mod.__file__:
+            p = Path(mod.__file__).resolve()
+            if p.suffix == ".py":
+                try:
+                    p.relative_to(project_root)
+                    deps.add(p)
+                except ValueError:
+                    pass
+    return scene, deps
+
+
 def load_scene(scene_file: str) -> Scene:
     """Import *scene_file* as a module and return its ``scene`` attribute.
 

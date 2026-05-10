@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pixelreel preview</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <span id="scene-name">pixelreel</span>
+      <div id="header-right">
+        <label>
+          display fps
+          <select id="fps-select">
+            <option value="12">12</option>
+            <option value="24" selected>24</option>
+            <option value="30">30</option>
+            <option value="60">60</option>
+          </select>
+        </label>
+        <button id="export-btn" title="Export MP4 (E)">⬇ Export</button>
+        <span id="status"></span>
+      </div>
+    </header>
+
+    <div id="canvas-wrap">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div id="controls">
+      <button id="play-btn" title="Play / Pause (Space)">▶</button>
+      <button id="prev-btn" title="Previous frame (←)">◀</button>
+      <button id="next-btn" title="Next frame (→)">▶|</button>
+      <input id="scrubber" type="range" min="0" value="0" step="1" />
+      <span id="time-readout">0.00s · frame 0/0</span>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
