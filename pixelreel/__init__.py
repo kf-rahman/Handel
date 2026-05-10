@@ -6,6 +6,10 @@ from .primitives.shape import Drawable, Rect, Circle, Line
 from .timeline import Action, Sequence, Parallel, Wait
 from .actions.transform import MoveTo, MoveBy
 from .actions.fade import FadeIn, FadeOut
+from .actions.anim import PlayAnim, SetAnim
+from .primitives.text import PixelText
+from .primitives.sprite import Sprite
+from .characters.base import Character
 
 __all__ = [
     "Scene",
@@ -25,4 +29,9 @@ __all__ = [
     "MoveBy",
     "FadeIn",
     "FadeOut",
+    "PlayAnim",
+    "SetAnim",
+    "PixelText",
+    "Sprite",
+    "Character",
 ]
