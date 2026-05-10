@@ -1,4 +1,4 @@
-/* pixelreel preview — client-side player */
+/* handel preview — client-side player */
 'use strict';
 
 // ---------------------------------------------------------------------------

@@ -1,8 +1,8 @@
 """Session 2 verification scene: fading-in rectangle that slides across the canvas."""
-from pixelreel import Scene, Rect
-from pixelreel.actions.fade import FadeIn
-from pixelreel.actions.transform import MoveTo
-from pixelreel.timeline import Sequence
+from handel import Scene, Rect
+from handel.actions.fade import FadeIn
+from handel.actions.transform import MoveTo
+from handel.timeline import Sequence
 
 scene = Scene(name="test", duration=2.0)
 

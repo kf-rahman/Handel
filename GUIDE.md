@@ -1,4 +1,4 @@
-# pixelreel — User Guide
+# handel — User Guide
 
 Everything you need to go from a blank scene file to exported MP4.
 
@@ -26,7 +26,7 @@ Everything you need to go from a blank scene file to exported MP4.
 
 ## 1. Core concepts
 
-pixelreel is built on four ideas:
+handel is built on four ideas:
 
 | Concept | What it is |
 |---------|-----------|
@@ -51,7 +51,7 @@ A scene file is a plain Python module. The only requirement is that it defines a
 
 ```python
 # scenes/my_scene.py
-from pixelreel import Scene, Rect, FadeIn
+from handel import Scene, Rect, FadeIn
 
 scene = Scene(name="my_scene", duration=3.0)
 
@@ -60,7 +60,7 @@ scene.add(box)
 scene.at(0.0, FadeIn(box, duration=1.0))
 ```
 
-The CLI (`pixelreel export` / `pixelreel preview`) imports this file and reads `scene`. No registration step, no class hierarchy.
+The CLI (`handel export` / `handel preview`) imports this file and reads `scene`. No registration step, no class hierarchy.
 
 ### Scene constructor
 
@@ -96,7 +96,7 @@ Origin is top-left. x increases right, y increases down.
 ### Palette
 
 ```python
-from pixelreel import DEFAULT   # the built-in palette
+from handel import DEFAULT   # the built-in palette
 
 # Access a colour by name → returns hex string
 DEFAULT["amber"]   # "#f4a261"
@@ -127,7 +127,7 @@ Rect(x=10, y=10, w=20, h=20, color="#f4a261")   # identical result
 **Custom palette:**
 
 ```python
-from pixelreel import Palette, Scene
+from handel import Palette, Scene
 
 palette = Palette({
     "bg":    "#0d0f1a",
@@ -155,7 +155,7 @@ Every primitive captures its initial state at construction time. `render_frame` 
 ### Rect
 
 ```python
-from pixelreel import Rect
+from handel import Rect
 
 Rect(
     x=20, y=40,           # top-left corner
@@ -168,7 +168,7 @@ Rect(
 ### Circle
 
 ```python
-from pixelreel import Circle
+from handel import Circle
 
 Circle(
     x=160, y=90,          # centre point
@@ -181,7 +181,7 @@ Circle(
 ### Line
 
 ```python
-from pixelreel import Line
+from handel import Line
 
 Line(x1=10, y1=10, x2=200, y2=150, color="white")
 ```
@@ -191,7 +191,7 @@ Uses Bresenham's algorithm. Width is always 1 pixel.
 ### Arrow
 
 ```python
-from pixelreel import Arrow, DashedArrow
+from handel import Arrow, DashedArrow
 
 Arrow(
     x1=10, y1=90,
@@ -214,7 +214,7 @@ DashedArrow(
 A drawable backed by a 2D colour grid. Each cell is drawn as a `scale × scale` block.
 
 ```python
-from pixelreel import Sprite
+from handel import Sprite
 
 COLOR_MAP = {"r": "#ff0000", "g": "#00ff00"}
 
@@ -250,7 +250,7 @@ scene.at(start_time, [action1, action2])   # multiple actions at once
 ### FadeIn / FadeOut
 
 ```python
-from pixelreel import FadeIn, FadeOut
+from handel import FadeIn, FadeOut
 
 scene.at(0.0, FadeIn(rect, duration=0.5))
 scene.at(2.0, FadeOut(rect, duration=0.5))
@@ -274,7 +274,7 @@ scene.at(0.5, FadeIn(rect, duration=0.4))
 ### MoveTo
 
 ```python
-from pixelreel import MoveTo
+from handel import MoveTo
 
 # Move from construction-time position to (x=260, y=70)
 scene.at(1.0, MoveTo(rect, x=260, y=70, duration=1.5, ease="ease_out"))
@@ -285,7 +285,7 @@ Start position is captured from the drawable's `_init` dict at **construction ti
 ### MoveBy
 
 ```python
-from pixelreel import MoveBy
+from handel import MoveBy
 
 # Move 100px to the right from wherever it currently is
 scene.at(1.0, MoveBy(rect, dx=100, dy=0, duration=1.0))
@@ -324,7 +324,7 @@ Composite actions let you chain and synchronise without manually computing start
 Runs actions one after another. Total duration = sum of children.
 
 ```python
-from pixelreel import Sequence, FadeIn, MoveTo, Wait
+from handel import Sequence, FadeIn, MoveTo, Wait
 
 seq = Sequence([
     FadeIn(rect, duration=0.5),
@@ -339,7 +339,7 @@ scene.at(0.0, seq)
 Runs actions simultaneously. Total duration = max of children.
 
 ```python
-from pixelreel import Parallel, MoveTo, FadeOut
+from handel import Parallel, MoveTo, FadeOut
 
 par = Parallel([
     MoveTo(rect, x=260, y=70, duration=1.5),
@@ -409,7 +409,7 @@ WALK_FRAMES = [IDLE]   # add more frames for a real walk cycle
 
 ```python
 # scenes/shared/characters.py
-from pixelreel.characters.base import Character
+from handel.characters.base import Character
 from assets.my_hero import IDLE, WAVE_FRAMES, WALK_FRAMES, COLOR_MAP
 
 class MyHero(Character):
@@ -422,7 +422,7 @@ class MyHero(Character):
 ### Animation actions directly
 
 ```python
-from pixelreel import PlayAnim, SetAnim
+from handel import PlayAnim, SetAnim
 
 # Plays the "wave" clip for its natural duration
 scene.at(1.0, PlayAnim(hero, "wave"))
@@ -443,7 +443,7 @@ scene.at(0.0, SetAnim(hero, "idle"))
 A labelled rectangle with a slightly lighter border.
 
 ```python
-from pixelreel import Box
+from handel import Box
 
 box = Box(
     x=20, y=40,
@@ -463,7 +463,7 @@ scene.add(box)
 Draws an arrow from one `Box`'s edge to another's, computing the correct exit/entry point automatically.
 
 ```python
-from pixelreel import Connector
+from handel import Connector
 
 c = Connector(
     src=box_a,
@@ -480,7 +480,7 @@ scene.add(c)
 A container that draws its children together. Useful for grouping a diagram so you can fade the whole thing at once.
 
 ```python
-from pixelreel import FlowDiagram, Box, Connector, FadeIn
+from handel import FlowDiagram, Box, Connector, FadeIn
 
 diagram = FlowDiagram(x=0, y=0)
 b1 = Box(x=10, y=60, w=60, h=22, label="A", color="teal")
@@ -511,7 +511,7 @@ scene.at(1.0, FadeIn(b_output, duration=0.3))
 Oscillates `alpha` between `1 - amplitude` and `1.0`. Good for "thinking" or "active" nodes.
 
 ```python
-from pixelreel import Pulse
+from handel import Pulse
 
 scene.at(2.0, Pulse(llm_box, amplitude=0.4, frequency=2.0, duration=3.0))
 ```
@@ -521,7 +521,7 @@ scene.at(2.0, Pulse(llm_box, amplitude=0.4, frequency=2.0, duration=3.0))
 Jitters position deterministically (same `t` always gives the same offset). Good for error states.
 
 ```python
-from pixelreel import Shake
+from handel import Shake
 
 scene.at(1.5, Shake(error_box, intensity=4, duration=0.5))
 ```
@@ -531,7 +531,7 @@ scene.at(1.5, Shake(error_box, intensity=4, duration=0.5))
 Alpha spikes from 0 → 1 → 0 in a sine arch. Good for highlighting a moment.
 
 ```python
-from pixelreel import Flash
+from handel import Flash
 
 scene.at(3.0, Flash(highlight_box, duration=0.3))
 ```
@@ -541,7 +541,7 @@ scene.at(3.0, Flash(highlight_box, duration=0.3))
 ## 11. Pixel text
 
 ```python
-from pixelreel.primitives.text import PixelText
+from handel.primitives.text import PixelText
 
 label = PixelText(
     "HELLO WORLD",
@@ -566,11 +566,11 @@ scene.at(1.0, MoveTo(label, x=10, y=20, duration=0.8, ease="ease_out"))
 ## 12. Export formats
 
 ```bash
-pixelreel export scenes/foo.py                        # MP4 (default)
-pixelreel export scenes/foo.py --format gif           # animated GIF
-pixelreel export scenes/foo.py --format prores        # ProRes 4444 MOV with alpha
-pixelreel export scenes/foo.py --format png           # single frame (t=0)
-pixelreel export scenes/foo.py --format png-sequence  # all frames as PNGs
+handel export scenes/foo.py                        # MP4 (default)
+handel export scenes/foo.py --format gif           # animated GIF
+handel export scenes/foo.py --format prores        # ProRes 4444 MOV with alpha
+handel export scenes/foo.py --format png           # single frame (t=0)
+handel export scenes/foo.py --format png-sequence  # all frames as PNGs
 ```
 
 | Flag | Default | Notes |
@@ -583,7 +583,7 @@ pixelreel export scenes/foo.py --format png-sequence  # all frames as PNGs
 **ProRes with alpha** — for Premiere compositing over a custom background:
 
 ```bash
-pixelreel export scenes/foo.py --format prores
+handel export scenes/foo.py --format prores
 # → clips/foo.mov  (ProRes 4444, yuva444p10le, full alpha channel)
 ```
 
@@ -597,7 +597,7 @@ pixelreel export scenes/foo.py --format prores
 ## 13. Preview server
 
 ```bash
-pixelreel preview scenes/foo.py
+handel preview scenes/foo.py
 # Opens http://localhost:5173 in your browser
 ```
 
@@ -612,7 +612,7 @@ pixelreel preview scenes/foo.py
 Options:
 
 ```bash
-pixelreel preview scenes/foo.py --port 8080 --scale 2 --no-browser
+handel preview scenes/foo.py --port 8080 --scale 2 --no-browser
 ```
 
 ---
@@ -620,10 +620,10 @@ pixelreel preview scenes/foo.py --port 8080 --scale 2 --no-browser
 ## 14. CLI reference
 
 ```
-pixelreel new     scenes/foo.py          Scaffold a blank scene file
-pixelreel preview scenes/foo.py          Live preview server
-pixelreel export  scenes/foo.py          Export to clips/
-pixelreel list    [scenes/]             List all .py scene files
+handel new     scenes/foo.py          Scaffold a blank scene file
+handel preview scenes/foo.py          Live preview server
+handel export  scenes/foo.py          Export to clips/
+handel list    [scenes/]             List all .py scene files
 ```
 
 ---
@@ -694,11 +694,11 @@ scene.at(0.0, MoveTo(rect, x=200, y=90, duration=1.0, ease=elastic))
 ### Export a scene at 60 fps for slow-motion review
 
 ```bash
-pixelreel export scenes/foo.py --fps 60 --format mp4
+handel export scenes/foo.py --fps 60 --format mp4
 ```
 
 ### Batch export all scenes
 
 ```bash
-pixelreel export 'scenes/*.py'
+handel export 'scenes/*.py'
 ```

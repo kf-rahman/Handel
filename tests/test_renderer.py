@@ -1,9 +1,9 @@
 """Tests for renderer — known scene at known t produces consistent output."""
 import hashlib
 import pytest
-from pixelreel.scene import Scene
-from pixelreel.primitives.shape import Rect
-from pixelreel.renderer import render_frame
+from handel.scene import Scene
+from handel.primitives.shape import Rect
+from handel.renderer import render_frame
 
 
 def _make_deterministic_scene() -> Scene:

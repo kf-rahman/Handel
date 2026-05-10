@@ -10,7 +10,7 @@ class Sprite(Drawable):
     Grid cells may be:
     - ``None``  — transparent (skip)
     - A key in *color_map* — resolved to a hex string first
-    - A palette key — looked up in *palette* or :data:`~pixelreel.palette.DEFAULT`
+    - A palette key — looked up in *palette* or :data:`~handel.palette.DEFAULT`
     - A hex string ``"#rrggbb"`` — used directly
 
     Args:

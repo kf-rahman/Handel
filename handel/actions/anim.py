@@ -4,7 +4,7 @@ from ..timeline import Action
 
 
 class PlayAnim(Action):
-    """Play a named animation clip on a :class:`~pixelreel.characters.base.Character`.
+    """Play a named animation clip on a :class:`~handel.characters.base.Character`.
 
     The action duration defaults to the clip's natural length
     (``n_frames / clip_fps * times``). Pass *duration* to override

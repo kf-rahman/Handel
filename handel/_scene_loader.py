@@ -43,7 +43,7 @@ def load_scene(scene_file: str) -> Scene:
     Raises ValueError if the module does not define a ``scene`` variable.
     """
     path = Path(scene_file).resolve()
-    module_name = f"_pixelreel_scene_{path.stem}"
+    module_name = f"_handel_scene_{path.stem}"
 
     # Remove stale cache entry so re-loads work correctly.
     sys.modules.pop(module_name, None)

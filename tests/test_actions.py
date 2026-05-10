@@ -1,10 +1,10 @@
 """Tests for transform and fade actions."""
 import pytest
-from pixelreel.primitives.shape import Rect
-from pixelreel.actions.transform import MoveTo, MoveBy
-from pixelreel.actions.fade import FadeIn, FadeOut
-from pixelreel.timeline import Sequence
-from pixelreel.scene import Scene
+from handel.primitives.shape import Rect
+from handel.actions.transform import MoveTo, MoveBy
+from handel.actions.fade import FadeIn, FadeOut
+from handel.timeline import Sequence
+from handel.scene import Scene
 
 
 # ---------------------------------------------------------------------------

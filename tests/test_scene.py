@@ -1,8 +1,8 @@
 """Tests for Scene: add, render_frame, scheduled action boundaries."""
 import pytest
-from pixelreel.scene import Scene
-from pixelreel.primitives.shape import Rect
-from pixelreel.timeline import Action
+from handel.scene import Scene
+from handel.primitives.shape import Rect
+from handel.timeline import Action
 
 
 class _SetAlpha(Action):

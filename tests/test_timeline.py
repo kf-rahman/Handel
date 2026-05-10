@@ -1,6 +1,6 @@
 """Tests for timeline: Action, Sequence, Parallel, Wait."""
 import pytest
-from pixelreel.timeline import Action, Wait, Sequence, Parallel
+from handel.timeline import Action, Wait, Sequence, Parallel
 
 
 class _Recorder(Action):

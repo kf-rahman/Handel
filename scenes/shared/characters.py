@@ -1,6 +1,6 @@
 """Shared character definitions for scenes."""
 from __future__ import annotations
-from pixelreel.characters.base import Character
+from handel.characters.base import Character
 from assets._example_hero import IDLE, WALK_FRAMES, WAVE_FRAMES, COLOR_MAP
 
 

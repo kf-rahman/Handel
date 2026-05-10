@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pixelreel"
+name = "handel"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
@@ -17,10 +17,10 @@ dependencies = [
 ]
 
 [project.scripts]
-pixelreel = "pixelreel.cli:cli"
+handel = "handel.cli:cli"
 
 [tool.hatch.build.targets.wheel]
-packages = ["pixelreel"]
+packages = ["handel"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

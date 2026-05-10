@@ -1,12 +1,12 @@
 """Tests for Session 4: pixelfont, PixelText, Sprite, Character, anim actions."""
 import pytest
-from pixelreel.canvas import PixelBuffer
-from pixelreel.pixelfont import GLYPHS, GLYPH_W, GLYPH_H, CHAR_ADVANCE
-from pixelreel.primitives.text import PixelText
-from pixelreel.primitives.sprite import Sprite
-from pixelreel.characters.base import Character
-from pixelreel.actions.anim import PlayAnim, SetAnim
-from pixelreel.scene import Scene
+from handel.canvas import PixelBuffer
+from handel.pixelfont import GLYPHS, GLYPH_W, GLYPH_H, CHAR_ADVANCE
+from handel.primitives.text import PixelText
+from handel.primitives.sprite import Sprite
+from handel.characters.base import Character
+from handel.actions.anim import PlayAnim, SetAnim
+from handel.scene import Scene
 
 
 # ---------------------------------------------------------------------------
@@ -188,7 +188,7 @@ def test_wave_returns_action():
 
 
 def test_walk_to_returns_parallel_action():
-    from pixelreel.timeline import Parallel
+    from handel.timeline import Parallel
     ch = _make_char()
     ch.add_anim("walk", [_FRAME_A, _FRAME_B], fps=4, loop=True)
     a = ch.walk_to(100, 0, duration=2.0)

@@ -1,4 +1,4 @@
-# pixelreel
+# handel
 
 Python library for creating pixel-art animations for YouTube tech tutorials.
 Write scene files in Python → live browser preview with hot reload → MP4/GIF export.
@@ -8,7 +8,7 @@ Write scene files in Python → live browser preview with hot reload → MP4/GIF
 ```bash
 # 1. Clone and install
 git clone <repo>
-cd pixelreel
+cd handel
 pip install -e .
 
 # 2. System ffmpeg (required for MP4/GIF export)
@@ -24,19 +24,19 @@ brew install ffmpeg        # macOS
 
 ```bash
 # Create a blank scene
-pixelreel new scenes/my_scene.py
+handel new scenes/my_scene.py
 
 # Live preview with hot reload
-pixelreel preview scenes/my_scene.py
+handel preview scenes/my_scene.py
 
 # Export to MP4
-pixelreel export scenes/my_scene.py
+handel export scenes/my_scene.py
 
 # Export to GIF
-pixelreel export scenes/my_scene.py --format gif
+handel export scenes/my_scene.py --format gif
 
 # List all scenes
-pixelreel list
+handel list
 ```
 
 ---
@@ -45,7 +45,7 @@ pixelreel list
 
 ```python
 # scenes/three_rects.py
-from pixelreel import Scene, Rect
+from handel import Scene, Rect
 
 scene = Scene(name="three_rects", duration=2.0)
 
@@ -57,7 +57,7 @@ scene.add(
 ```
 
 ```bash
-pixelreel export scenes/three_rects.py --format png
+handel export scenes/three_rects.py --format png
 ```
 
 Produces `clips/three_rects_frame0000.png` — a 1280×720 pixel-art image with
@@ -69,7 +69,7 @@ three coloured squares on the dark background.
 
 ```python
 # scenes/anim_rect.py
-from pixelreel import Scene, Rect, FadeIn, MoveTo
+from handel import Scene, Rect, FadeIn, MoveTo
 
 scene = Scene(name="anim_rect", duration=3.0)
 
@@ -81,7 +81,7 @@ scene.at(0.5, MoveTo(rect, x=260, y=70, duration=2.0, ease="ease_out"))
 ```
 
 ```bash
-pixelreel export scenes/anim_rect.py
+handel export scenes/anim_rect.py
 # → clips/anim_rect.mp4
 ```
 
@@ -93,9 +93,9 @@ The rectangle fades in over 0.5 s then slides right with ease-out easing.
 
 ```python
 # scenes/rag_demo.py
-from pixelreel import Scene, FadeIn, Pulse
-from pixelreel.primitives.diagram import Box, Connector
-from pixelreel.primitives.text import PixelText
+from handel import Scene, FadeIn, Pulse
+from handel.primitives.diagram import Box, Connector
+from handel.primitives.text import PixelText
 from scenes.shared.characters import Hero
 
 scene = Scene(name="rag_demo", duration=6.0)
@@ -118,7 +118,7 @@ scene.at(4.5, hero.wave(times=1))
 ```
 
 ```bash
-pixelreel export scenes/rag_demo.py
+handel export scenes/rag_demo.py
 # → clips/rag_demo.mp4
 ```
 
@@ -167,7 +167,7 @@ Use palette names or hex strings interchangeably: `color="amber"` or `color="#f4
 ## Project layout
 
 ```
-pixelreel/          # library source
+handel/          # library source
 scenes/             # your scene files (one .py per visual)
 assets/             # sprite/character definitions
 clips/              # exported video output (git-ignored)

@@ -1,6 +1,6 @@
 """Session 4 verification scene: Hero sprite + wave + walk + pixel text."""
-from pixelreel import Scene
-from pixelreel.primitives.text import PixelText
+from handel import Scene
+from handel.primitives.text import PixelText
 from scenes.shared.characters import Hero
 
 scene = Scene(name="hero_demo", duration=5.0)

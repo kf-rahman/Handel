@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 _STATIC = Path(__file__).parent / "static"
 
 app = Flask(__name__, static_folder=str(_STATIC), static_url_path="/static")
-app.config["SECRET_KEY"] = "pixelreel-dev"
+app.config["SECRET_KEY"] = "handel-dev"
 
 # ---------------------------------------------------------------------------
 # Shared state (protected by _lock)
@@ -37,8 +37,8 @@ _ws_lock = threading.Lock()
 
 def init_server(scene_file: str, scale: int = 4) -> None:
     """Load the initial scene. Called once before app.run()."""
-    from pixelreel._scene_loader import load_scene_with_deps
-    from pixelreel.server.watcher import SceneWatcher
+    from handel._scene_loader import load_scene_with_deps
+    from handel.server.watcher import SceneWatcher
 
     with _lock:
         _state["scene_file"] = scene_file
@@ -54,7 +54,7 @@ def init_server(scene_file: str, scale: int = 4) -> None:
 
 def _reload() -> None:
     """Reload the scene module and broadcast to all WebSocket clients."""
-    from pixelreel._scene_loader import load_scene_with_deps
+    from handel._scene_loader import load_scene_with_deps
 
     scene_file = _state["scene_file"]
     try:
@@ -124,7 +124,7 @@ def api_frame():
 
 @app.route("/api/export", methods=["POST"])
 def api_export():
-    from pixelreel.export.mp4 import export_mp4
+    from handel.export.mp4 import export_mp4
 
     scene = _current_scene()
 

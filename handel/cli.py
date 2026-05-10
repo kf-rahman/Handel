@@ -1,4 +1,4 @@
-"""pixelreel CLI — entry point for all commands."""
+"""handel CLI — entry point for all commands."""
 from __future__ import annotations
 import logging
 import sys
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 @click.group()
 def cli() -> None:
-    """pixelreel — pixel art animation library."""
+    """handel — pixel art animation library."""
 
 
 @cli.command()
@@ -39,7 +39,7 @@ def export(
     alpha: bool,
 ) -> None:
     """Render SCENE_FILE to the chosen format."""
-    from pixelreel._scene_loader import load_scene
+    from handel._scene_loader import load_scene
 
     if alpha:
         fmt = "prores"
@@ -48,27 +48,27 @@ def export(
     scene.fps = fps
 
     if fmt == "png":
-        from pixelreel.export.png_sequence import export_png
+        from handel.export.png_sequence import export_png
         dest = export_png(scene, out_path=out, scale=scale)
         click.echo(f"Wrote {dest}")
 
     elif fmt == "png-sequence":
-        from pixelreel.export.png_sequence import export_png_sequence
+        from handel.export.png_sequence import export_png_sequence
         paths = export_png_sequence(scene, out_dir=out, scale=scale)
         click.echo(f"Wrote {len(paths)} frames to {Path(paths[0]).parent}")
 
     elif fmt == "mp4":
-        from pixelreel.export.mp4 import export_mp4
+        from handel.export.mp4 import export_mp4
         dest = export_mp4(scene, out_path=out, scale=scale, crf=crf, fps=fps)
         click.echo(f"Wrote {dest}")
 
     elif fmt == "gif":
-        from pixelreel.export.gif import export_gif
+        from handel.export.gif import export_gif
         dest = export_gif(scene, out_path=out, scale=scale, fps=fps)
         click.echo(f"Wrote {dest}")
 
     elif fmt == "prores":
-        from pixelreel.export.prores import export_prores
+        from handel.export.prores import export_prores
         dest = export_prores(scene, out_path=out, scale=scale, fps=fps)
         click.echo(f"Wrote {dest}")
 
@@ -85,7 +85,7 @@ def export(
 def preview(scene_file: str, port: int, scale: int, no_browser: bool) -> None:
     """Start the live preview server for SCENE_FILE."""
     import webbrowser
-    from pixelreel.server.app import app, init_server
+    from handel.server.app import app, init_server
 
     init_server(scene_file, scale=scale)
     url = f"http://localhost:{port}"
@@ -120,7 +120,7 @@ def new(scene_file: str) -> None:
         sys.exit(1)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(
-        "from pixelreel import Scene\n\n"
+        "from handel import Scene\n\n"
         f'scene = Scene(name="{dest.stem}", duration=2.0)\n'
     )
     click.echo(f"Created {dest}")

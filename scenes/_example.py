@@ -1,4 +1,4 @@
-from pixelreel import Scene, Rect
+from handel import Scene, Rect
 
 scene = Scene(name="example", duration=2.0)
 a = Rect(x=20, y=70, w=40, h=40, color="amber")

@@ -17,8 +17,8 @@ class AnimClip:
 class Character(Drawable):
     """A sprite-based drawable with multiple named animation clips.
 
-    Animation methods (``wave``, ``walk_to``) return :class:`~pixelreel.timeline.Action`
-    objects to be scheduled with :meth:`~pixelreel.scene.Scene.at`. They do not
+    Animation methods (``wave``, ``walk_to``) return :class:`~handel.timeline.Action`
+    objects to be scheduled with :meth:`~handel.scene.Scene.at`. They do not
     execute immediately.
 
     Args:
@@ -77,14 +77,14 @@ class Character(Drawable):
 
     def wave(self, times: int = 1) -> Action:
         """Return an Action that plays the 'wave' animation *times* times."""
-        from pixelreel.actions.anim import PlayAnim
+        from handel.actions.anim import PlayAnim
         return PlayAnim(self, "wave", times=times)
 
     def walk_to(self, x: float, y: float, duration: float | None = None) -> Action:
         """Return a Parallel[MoveTo, PlayAnim('walk')] action."""
-        from pixelreel.actions.transform import MoveTo
-        from pixelreel.actions.anim import PlayAnim
-        from pixelreel.timeline import Parallel
+        from handel.actions.transform import MoveTo
+        from handel.actions.anim import PlayAnim
+        from handel.timeline import Parallel
         d = duration if duration is not None else max(0.1, abs(x - self.x) / 50.0)
         return Parallel([
             MoveTo(self, x, y, duration=d),
@@ -110,7 +110,7 @@ class Character(Drawable):
             if self.palette is not None and c in self.palette:
                 c = self.palette[c]
             else:
-                from pixelreel.palette import DEFAULT
+                from handel.palette import DEFAULT
                 c = DEFAULT[c]
         r, g, b, a = hex_to_rgba(c)
         return (r, g, b, int(a * self.alpha))

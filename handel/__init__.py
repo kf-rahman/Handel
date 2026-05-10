@@ -1,4 +1,4 @@
-"""pixelreel — pixel art animation library."""
+"""handel — pixel art animation library."""
 from .scene import Scene
 from .palette import Palette, DEFAULT
 from .canvas import PixelBuffer, hex_to_rgba

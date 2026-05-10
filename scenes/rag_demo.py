@@ -7,12 +7,12 @@ Shows a Retrieval-Augmented Generation pipeline:
 
 With Hero character, Box/Connector diagram primitives, pulse effect on LLM.
 """
-from pixelreel import Scene
-from pixelreel.primitives.text import PixelText
-from pixelreel.primitives.diagram import Box, Connector
-from pixelreel.actions.fade import FadeIn
-from pixelreel.actions.effects import Pulse
-from pixelreel.timeline import Sequence, Wait
+from handel import Scene
+from handel.primitives.text import PixelText
+from handel.primitives.diagram import Box, Connector
+from handel.actions.fade import FadeIn
+from handel.actions.effects import Pulse
+from handel.timeline import Sequence, Wait
 from scenes.shared.characters import Hero
 
 scene = Scene(name="rag_demo", duration=6.0)

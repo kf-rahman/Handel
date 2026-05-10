@@ -1,7 +1,7 @@
 """Tests for PixelBuffer: blit, alpha compositing, out-of-bounds clipping."""
 import numpy as np
 import pytest
-from pixelreel.canvas import PixelBuffer, hex_to_rgba
+from handel.canvas import PixelBuffer, hex_to_rgba
 
 
 def test_hex_to_rgba_6():

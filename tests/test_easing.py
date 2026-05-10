@@ -1,6 +1,6 @@
 """Tests for easing functions: boundary values and resolve()."""
 import pytest
-from pixelreel.easing import (
+from handel.easing import (
     linear, ease_in, ease_out, ease_in_out,
     ease_out_back, ease_out_bounce, resolve, EASINGS,
 )
